@@ -1,78 +1,239 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#f8e8ed" />
-  <link rel="preload" as="image" href="images/background.png" />
-  <link rel="preload" as="image" href="images/ikramo-sad.png" />
-  <link rel="preload" as="image" href="images/imado-sad.png" />
-  <link rel="preload" as="image" href="images/ikramo-hug.png" />
-  <link rel="preload" as="image" href="images/imado-hug.png" />
-  <link rel="preload" as="image" href="images/both-hugging.png" />
-  <title>عناقنا الصغير</title>
-  <style>
-    :root{--ink:#522f40;--muted:#876574;--rose:#d96c8d;--rose-dark:#ad4e70;--cream:#fff8f7;--glass:rgba(255,250,250,.72);--line:rgba(160,88,117,.18);--ease:cubic-bezier(.23,1,.32,1)}
-    *{box-sizing:border-box} html,body{margin:0;min-height:100%;font-family:"Trebuchet MS","Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);background:#d9baca} body{min-height:100vh;overflow-x:hidden}
-    body:before{content:"";position:fixed;inset:-3%;z-index:-2;background:linear-gradient(180deg,rgba(255,245,248,.08),rgba(209,161,188,.12)),url("images/background.png") center/cover no-repeat;filter:saturate(1.08) contrast(1.02);animation:ambient 16s ease-in-out infinite alternate}
-    body:after{content:"✦  ♡       ✧              ♡       ✦";position:fixed;inset:0;z-index:-1;pointer-events:none;color:rgba(255,255,255,.62);font-size:clamp(15px,2vw,25px);letter-spacing:clamp(20px,6vw,80px);line-height:2.8;text-align:center;opacity:.48;mix-blend-mode:screen}
-    button{font:inherit;border:0;cursor:pointer;color:inherit} .hidden{display:none!important}
-    .app{min-height:100vh;display:grid;place-items:center;padding:18px}.shell{width:min(100%,1050px);min-height:min(760px,calc(100vh - 36px));display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:clamp(18px,4vw,42px);border:1px solid rgba(255,255,255,.66);border-radius:34px;background:rgba(255,250,251,.31);box-shadow:0 22px 70px rgba(105,50,75,.14),inset 0 1px rgba(255,255,255,.7);backdrop-filter:blur(8px)}
-    .identity{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:24px;background:linear-gradient(140deg,rgba(255,248,250,.82),rgba(244,218,229,.76));backdrop-filter:blur(10px)}.identity-card{width:min(100%,430px);text-align:center;padding:42px 24px;border-radius:30px;background:rgba(255,255,255,.7);box-shadow:0 22px 70px rgba(110,48,78,.16);border:1px solid rgba(255,255,255,.8)}.eyebrow{font-size:.78rem;letter-spacing:.16em;color:var(--rose-dark);margin-bottom:14px}.identity h1{font-size:clamp(2.1rem,7vw,3.4rem);margin:0 0 28px;font-weight:700}.identity-actions{display:grid;gap:12px}.identity-actions button,.action,.reset,.music{min-height:52px;padding:12px 20px;border-radius:999px;background:linear-gradient(135deg,#e98aa5,#c95f83);color:white;box-shadow:0 10px 24px rgba(185,73,111,.2);transition:transform .16s var(--ease),box-shadow .16s var(--ease),filter .16s}.identity-actions button:last-child{background:linear-gradient(135deg,#d47ca4,#b95f8a)}button:hover{filter:brightness(1.04);box-shadow:0 13px 28px rgba(185,73,111,.27)}button:active{transform:scale(.97)}button:focus-visible{outline:3px solid rgba(185,73,111,.4);outline-offset:3px}
-    header{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:11px}.brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 8px 20px rgba(112,58,82,.12);font-size:1.35rem}.brand h2{margin:0;font-size:clamp(1rem,3vw,1.3rem)}.brand small{display:block;color:var(--muted);font-size:.72rem;margin-top:3px}.counter{text-align:center;padding:10px 15px;border-radius:18px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.55);min-width:122px}.counter-label{display:block;font-size:.72rem;color:var(--muted);white-space:nowrap}.counter strong{display:block;font-size:1.45rem;line-height:1.1;margin-top:2px}.tools{display:flex;align-items:center;gap:8px}.subtle{font-size:.72rem;color:var(--muted);background:transparent;padding:7px;border-radius:10px}.subtle:hover{background:rgba(255,255,255,.5);box-shadow:none}
-    .status{text-align:center;min-height:28px;color:var(--muted);font-size:.85rem}.status b{color:var(--rose-dark)}.presence{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:-3px auto 3px;color:var(--muted);font-size:.73rem}.presence-person{display:inline-flex;align-items:center;gap:5px}.presence-dot{width:8px;height:8px;border-radius:50%;background:#c8abb7;box-shadow:0 0 0 3px rgba(200,171,183,.12)}.presence-dot.online{background:#63b486;box-shadow:0 0 0 3px rgba(99,180,134,.16)}.record-bar{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:.76rem}.record-bar strong{color:var(--rose-dark)}.history-card{width:min(100%,520px);margin:0 auto;padding:13px 16px;border:1px solid rgba(255,255,255,.68);border-radius:20px;background:rgba(255,255,255,.44);box-shadow:0 9px 25px rgba(105,50,75,.08)}.history-title{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--rose-dark);font-weight:700;font-size:.9rem}.history-list{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:10px}.history-item{padding:7px 10px;border-radius:13px;background:rgba(255,255,255,.66);color:var(--muted);font-size:.73rem}.history-item strong{color:var(--rose-dark);font-size:.88rem;margin-inline-end:4px}.history-empty{color:var(--muted);font-size:.75rem;margin-top:7px;text-align:center}
-    .scene{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:455px}.characters{width:100%;display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:clamp(8px,5vw,70px);max-width:900px;direction:ltr}.character{text-align:center;min-width:0;position:relative;direction:rtl}.character-figure{height:clamp(270px,54vw,500px);display:flex;align-items:flex-end;justify-content:center;transition:transform 1.35s var(--ease),filter 1.35s var(--ease)}.character img{display:block;max-width:100%;width:auto;height:100%;object-fit:contain;filter:drop-shadow(0 17px 13px rgba(104,44,71,.13))}.character-ikramo .character-figure img{height:88.65%;}.character-name{margin-top:7px;font-weight:700;font-size:clamp(.9rem,2.4vw,1.1rem)}.message{min-height:28px;margin:7px auto 0;padding:7px 11px;width:max-content;max-width:100%;border-radius:13px;color:#a54e6f;background:rgba(255,255,255,.62);font-size:clamp(.72rem,2vw,.9rem);opacity:0;transform:translateY(6px) scale(.98);transition:opacity .45s var(--ease),transform .45s var(--ease),box-shadow .45s}.message.visible{opacity:1;transform:translateY(0) scale(1);box-shadow:0 8px 22px rgba(188,82,119,.12)}.scene.transitioning:before{content:"";position:absolute;inset:10% 20%;border-radius:50%;background:radial-gradient(circle,rgba(255,216,227,.68),transparent 68%);filter:blur(10px);animation:romanticGlow 1.5s ease-in-out infinite alternate;pointer-events:none}.transitioning .character-ikramo .character-figure{transform:translateX(17%) scale(1.07);filter:drop-shadow(0 0 30px rgba(238,143,170,.58));animation:approachLeft 1.5s var(--ease) both}.transitioning .character-imado .character-figure{transform:translateX(-17%) scale(1.07);filter:drop-shadow(0 0 30px rgba(238,143,170,.58));animation:approachRight 1.5s var(--ease) both}.final-hug{display:grid;place-items:center;width:100%;position:relative;animation:finalIn .9s var(--ease) both}.final-hug img{width:min(84vw,680px);max-height:62vh;object-fit:contain;filter:drop-shadow(0 18px 25px rgba(105,42,71,.18)) drop-shadow(0 0 25px rgba(255,196,211,.55))}.stickers{position:absolute;inset:3% 6%;pointer-events:none}.sticker{position:absolute;width:clamp(42px,10vw,100px);max-width:22%;opacity:0;animation:stickerIn .7s var(--ease) forwards,float 4s ease-in-out infinite alternate}.sticker.draggable{cursor:grab;touch-action:none;pointer-events:auto}.sticker.dragging{cursor:grabbing;animation:none!important;z-index:10;filter:drop-shadow(0 8px 12px rgba(110,48,77,.25))}.sticker img{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 8px rgba(110,48,77,.15))}.heart{position:absolute;opacity:0;color:#d97595;animation:drift 2.3s ease-out forwards;font-size:clamp(1rem,3vw,1.5rem);pointer-events:none}
-    .controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;min-height:55px}.scene>.controls{position:absolute;z-index:5;left:50%;top:60%;transform:translate(-50%,-50%);min-height:0;white-space:nowrap}.scene.is-final>.controls{top:auto;bottom:1%;transform:translate(-50%,50%)}.action{font-size:clamp(.85rem,2.5vw,1rem)}.reset,.music{background:rgba(255,255,255,.62);color:var(--rose-dark);border:1px solid rgba(177,91,122,.17);box-shadow:none;font-size:.86rem}.music{background:rgba(212,102,139,.13)}.connection{font-size:.7rem;color:var(--muted);text-align:center}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#dba0b4;margin-inline-end:5px}.dot.ok{background:#76ad8c}
-    @keyframes finalIn{from{opacity:0;transform:scale(.94);filter:brightness(.92)}to{opacity:1;transform:scale(1);filter:brightness(1)}}@keyframes stickerIn{from{opacity:0;transform:scale(.88) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}@keyframes float{to{transform:translateY(-6px) rotate(2deg)}}@keyframes drift{0%{opacity:0;transform:translateY(16px) scale(.8)}30%{opacity:.8}100%{opacity:0;transform:translateY(-70px) scale(1.1)}}@keyframes ambient{from{transform:scale(1)}to{transform:scale(1.045) translate3d(0,-1%,0)}}@keyframes romanticGlow{from{opacity:.45;transform:scale(.92)}to{opacity:.85;transform:scale(1.08)}}@keyframes approachLeft{0%{transform:translateX(0) scale(1)}60%{transform:translateX(12%) scale(1.1)}100%{transform:translateX(17%) scale(1.07)}}@keyframes approachRight{0%{transform:translateX(0) scale(1)}60%{transform:translateX(-12%) scale(1.1)}100%{transform:translateX(-17%) scale(1.07)}}
-    @media (max-width:600px){.app{padding:9px}.shell{min-height:calc(100vh - 18px);border-radius:25px;padding:16px 13px;gap:10px}.counter{min-width:104px;padding:8px 10px}.counter-label{font-size:.65rem}.counter strong{font-size:1.25rem}.brand-mark{width:36px;height:36px}.brand small{font-size:.64rem}.scene{min-height:390px}.characters{gap:0}.character-figure{height:clamp(230px,66vw,350px)}.character-name{font-size:.83rem}.message{font-size:.68rem;padding:6px 7px}.scene>.controls .action{min-height:42px;padding:9px 13px;max-width:145px;font-size:.74rem;line-height:1.25}.scene>.controls .reset,.scene>.controls .music{min-height:38px;padding:8px 12px;font-size:.72rem}.final-hug img{width:min(94vw,560px);max-height:58vh}.stickers{inset:2% 1%}.sticker{width:clamp(14px,4.5vw,24px);max-width:9%}.sticker:nth-child(1){left:1%!important;top:2%!important}.sticker:nth-child(2){left:auto!important;right:1%!important;top:2%!important}.sticker:nth-child(3){left:0!important;top:48%!important}.sticker:nth-child(4){left:auto!important;right:0!important;top:48%!important}.sticker:nth-child(5){left:5%!important;top:auto!important;bottom:2%!important}.sticker:nth-child(6){left:auto!important;right:5%!important;top:auto!important;bottom:2%!important}.history-card{padding:11px 10px}.history-item{font-size:.67rem;padding:6px 8px}.tools{gap:2px}.subtle{font-size:.65rem;padding:4px}}
-    @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3dbe4">
+<title>عناقنا الصغير</title>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200;300;500&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#fffaf3;--blush:#f3d9d8;--rose:#a9606e;--mauve:#806873;--ink:#533e49;--champ:#c9a978;--vine:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20240%20240%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23a08f7a%27%20stroke-width%3D%271.3%27%3E%3Cpath%20d%3D%27M0%2030C70%2035%20130%2070%20165%20150M20%2033C45%2080%2040%20125%2018%20175M75%2052C110%2025%20150%2030%20190%2018%27/%3E%3C/g%3E%3Cpath%20transform%3D%27translate%2845%2036%29%20rotate%2840%29%27%20d%3D%27M0%200C10-12%2028-12%2038%200C28%2012%2010%2012%200%200Z%27%20fill%3D%27%23a9ab93%27%20opacity%3D%27.6%27/%3E%3Cpath%20transform%3D%27translate%2895%2062%29%20rotate%28-20%29%27%20d%3D%27M0%200C10-12%2028-12%2038%200C28%2012%2010%2012%200%200Z%27%20fill%3D%27%23a9ab93%27%20opacity%3D%27.6%27/%3E%3Cpath%20transform%3D%27translate%28128%2090%29%20rotate%2860%29%27%20d%3D%27M0%200C10-12%2028-12%2038%200C28%2012%2010%2012%200%200Z%27%20fill%3D%27%23a9ab93%27%20opacity%3D%27.6%27/%3E%3Cpath%20transform%3D%27translate%2836%2075%29%20rotate%2820%29%27%20d%3D%27M0%200C10-12%2028-12%2038%200C28%2012%2010%2012%200%200Z%27%20fill%3D%27%23a9ab93%27%20opacity%3D%27.6%27/%3E%3Cpath%20transform%3D%27translate%2837%20125%29%20rotate%28115%29%27%20d%3D%27M0%200C10-12%2028-12%2038%200C28%2012%2010%2012%200%200Z%27%20fill%3D%27%23a9ab93%27%20opacity%3D%27.6%27/%3E%3Cpath%20transform%3D%27translate%28120%2035%29%20rotate%2830%29%27%20d%3D%27M0%200C10-12%2028-12%2038%200C28%2012%2010%2012%200%200Z%27%20fill%3D%27%23a9ab93%27%20opacity%3D%27.6%27/%3E%3Cpath%20transform%3D%27translate%28155%2027%29%20rotate%28-45%29%27%20d%3D%27M0%200C10-12%2028-12%2038%200C28%2012%2010%2012%200%200Z%27%20fill%3D%27%23a9ab93%27%20opacity%3D%27.6%27/%3E%3Cg%20transform%3D%27translate%28165%20152%29%20scale%281%29%27%3E%3Cellipse%20transform%3D%27rotate%280%29%27%20cy%3D%27-11%27%20rx%3D%277%27%20ry%3D%2711%27%20fill%3D%27%23e3b1b4%27%20opacity%3D%27.85%27/%3E%3Cellipse%20transform%3D%27rotate%2872%29%27%20cy%3D%27-11%27%20rx%3D%277%27%20ry%3D%2711%27%20fill%3D%27%23e3b1b4%27%20opacity%3D%27.85%27/%3E%3Cellipse%20transform%3D%27rotate%28144%29%27%20cy%3D%27-11%27%20rx%3D%277%27%20ry%3D%2711%27%20fill%3D%27%23e3b1b4%27%20opacity%3D%27.85%27/%3E%3Cellipse%20transform%3D%27rotate%28216%29%27%20cy%3D%27-11%27%20rx%3D%277%27%20ry%3D%2711%27%20fill%3D%27%23e3b1b4%27%20opacity%3D%27.85%27/%3E%3Cellipse%20transform%3D%27rotate%28288%29%27%20cy%3D%27-11%27%20rx%3D%277%27%20ry%3D%2711%27%20fill%3D%27%23e3b1b4%27%20opacity%3D%27.85%27/%3E%3Ccircle%20r%3D%274%27%20fill%3D%27%23c9a36e%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%2818%20178%29%20scale%280.75%29%27%3E%3Cellipse%20transform%3D%27rotate%280%29%27%20cy%3D%27-11%27%20rx%3D%277%27%20ry%3D%2711%27%20fill%3D%27%23e3b1b4%27%20opacity%3D%27.85%27/%3E%3Cellipse%20transform%3D%27rotate%2872%29%27%20cy%3D%27-11%27%20rx%3D%277%27%20ry%3D%2711%27%20fill%3D%27%23e3b1b4%27%20opacity%3D%27.85%27/%3E%3Cellipse%20transform%3D%27rotate%28144%29%27%20cy%3D%27-11%27%20rx%3D%277%27%20ry%3D%2711%27%20fill%3D%27%23e3b1b4%27%20opacity%3D%27.85%27/%3E%3Cellipse%20transform%3D%27rotate%28216%29%27%20cy%3D%27-11%27%20rx%3D%277%27%20ry%3D%2711%27%20fill%3D%27%23e3b1b4%27%20opacity%3D%27.85%27/%3E%3Cellipse%20transform%3D%27rotate%28288%29%27%20cy%3D%27-11%27%20rx%3D%277%27%20ry%3D%2711%27%20fill%3D%27%23e3b1b4%27%20opacity%3D%27.85%27/%3E%3Ccircle%20r%3D%274%27%20fill%3D%27%23c9a36e%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28192%2018%29%20scale%280.65%29%27%3E%3Cellipse%20transform%3D%27rotate%280%29%27%20cy%3D%27-11%27%20rx%3D%277%27%20ry%3D%2711%27%20fill%3D%27%23e3b1b4%27%20opacity%3D%27.85%27/%3E%3Cellipse%20transform%3D%27rotate%2872%29%27%20cy%3D%27-11%27%20rx%3D%277%27%20ry%3D%2711%27%20fill%3D%27%23e3b1b4%27%20opacity%3D%27.85%27/%3E%3Cellipse%20transform%3D%27rotate%28144%29%27%20cy%3D%27-11%27%20rx%3D%277%27%20ry%3D%2711%27%20fill%3D%27%23e3b1b4%27%20opacity%3D%27.85%27/%3E%3Cellipse%20transform%3D%27rotate%28216%29%27%20cy%3D%27-11%27%20rx%3D%277%27%20ry%3D%2711%27%20fill%3D%27%23e3b1b4%27%20opacity%3D%27.85%27/%3E%3Cellipse%20transform%3D%27rotate%28288%29%27%20cy%3D%27-11%27%20rx%3D%277%27%20ry%3D%2711%27%20fill%3D%27%23e3b1b4%27%20opacity%3D%27.85%27/%3E%3Ccircle%20r%3D%274%27%20fill%3D%27%23c9a36e%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%2878%2052%29%20scale%280.55%29%27%3E%3Cellipse%20transform%3D%27rotate%280%29%27%20cy%3D%27-11%27%20rx%3D%277%27%20ry%3D%2711%27%20fill%3D%27%23e3b1b4%27%20opacity%3D%27.85%27/%3E%3Cellipse%20transform%3D%27rotate%2872%29%27%20cy%3D%27-11%27%20rx%3D%277%27%20ry%3D%2711%27%20fill%3D%27%23e3b1b4%27%20opacity%3D%27.85%27/%3E%3Cellipse%20transform%3D%27rotate%28144%29%27%20cy%3D%27-11%27%20rx%3D%277%27%20ry%3D%2711%27%20fill%3D%27%23e3b1b4%27%20opacity%3D%27.85%27/%3E%3Cellipse%20transform%3D%27rotate%28216%29%27%20cy%3D%27-11%27%20rx%3D%277%27%20ry%3D%2711%27%20fill%3D%27%23e3b1b4%27%20opacity%3D%27.85%27/%3E%3Cellipse%20transform%3D%27rotate%28288%29%27%20cy%3D%27-11%27%20rx%3D%277%27%20ry%3D%2711%27%20fill%3D%27%23e3b1b4%27%20opacity%3D%27.85%27/%3E%3Ccircle%20r%3D%274%27%20fill%3D%27%23c9a36e%27/%3E%3C/g%3E%3C/svg%3E")}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:"Readex Pro",Tahoma,sans-serif;font-weight:300;color:var(--ink);background:var(--ivory)}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(#fffaf3e6,#fffaf31a 30%,#fffaf300 68%,#fffaf3cc),url("images/background.png") center/cover}
+body:after{content:"";position:fixed;inset:-20%;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#fff8e855 48%,transparent 62%);animation:light 14s ease-in-out infinite alternate}
+h1,h2,strong{font-weight:500}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}button:active{transform:scale(.97)}button:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.hidden,.petal{display:none!important}
+.app{position:fixed;inset:0;height:100dvh;z-index:1;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.app:before,.app:after,.identity:before,.identity:after{content:"";position:absolute;width:clamp(100px,22vmin,260px);aspect-ratio:1;background:var(--vine) center/contain no-repeat;pointer-events:none;animation:sway 9s ease-in-out infinite alternate}
+.app:before,.identity:before{top:0;left:0;transform-origin:0 0;opacity:.75}.app:after,.identity:after{bottom:0;right:0;scale:-1;transform-origin:50% 50%;opacity:.5}
+.shell{position:relative;z-index:1;height:100%;display:grid;gap:3px 12px;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto auto minmax(0,1fr) auto auto auto;grid-template-areas:"count head presence" "stats stats stats" "status status status" "scene scene scene" "action action action" "memo memo memo" "tools tools conn"}
+header{grid-area:head;text-align:center}h2{font-size:clamp(1rem,2.6vh,1.7rem)}header small{display:block;font-size:.68rem;color:var(--mauve)}
+.count{grid-area:count;justify-self:start;text-align:center;font-size:.58rem;color:var(--mauve)}.count strong{display:block;font-size:clamp(1.5rem,4.5vh,2.8rem);font-weight:200;line-height:1.1;color:var(--rose)}
+.presence{grid-area:presence;justify-self:end;align-self:center;font-size:.65rem;color:var(--mauve)}
+.stats{grid-area:stats;display:flex;justify-content:center;gap:14px;font-size:.72rem;color:var(--mauve);border-top:1px solid #c9a97855;width:min(100%,380px);justify-self:center;padding-top:3px}.stats strong{color:var(--rose)}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#cdbfc2;margin:0 4px}.dot.ok{background:#8fa98b}
+#status{grid-area:status;justify-self:center;font-size:.8rem;text-align:center;padding:2px 14px;border-radius:20px;background:#fffaf3b8}
+#scene{grid-area:scene;position:relative;min-height:0}
+#scene:after{content:"";position:absolute;bottom:14px;left:6%;right:6%;height:24px;border-radius:50%;background:radial-gradient(closest-side,#6b465533,transparent);z-index:-1}
+#characters{height:100%;max-width:880px;margin:auto;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:100%;direction:ltr}
+.person{min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;direction:rtl;transition:transform 2.6s cubic-bezier(.22,1,.36,1)}
+.figure{position:relative;flex:1;min-height:0;width:114%}
+.figure img{position:absolute;bottom:0;left:0;width:100%;height:100%;object-fit:contain;object-position:bottom;transform-origin:bottom;filter:drop-shadow(0 12px 14px #6b465533);animation:breathe 5s ease-in-out infinite alternate}
+#ikramoImg{height:88.65%}#imadoImg{animation-delay:-2.4s}
+.name{font-size:.85rem;padding:0 14px;border-radius:20px;background:#fffaf3cc}
+.bubble{position:absolute;top:1%;max-width:46%;padding:6px 12px;border-radius:14px;background:var(--ivory);box-shadow:0 6px 20px #6b465522;color:var(--rose);font-size:.7rem;text-align:center;visibility:hidden;z-index:2}.bubble.on{visibility:visible;animation:enter .7s}#ikramoMessage{left:0}#imadoMessage{right:0;top:10%}
+.moving #ikramo{transform:translateX(21%) scale(1.03)}.moving #imado{transform:translateX(-21%) scale(1.03)}
+#finalHug,#stickers{position:absolute;inset:0}#stickers{pointer-events:none}
+#hugImg{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 18px #6b465533);animation:bloom 1.8s both,breathe 5s 1.8s ease-in-out infinite alternate}
+.charm{position:absolute;width:clamp(36px,8vmin,84px);pointer-events:auto;cursor:grab;touch-action:none}.charm img{width:100%;display:block}
+#action{grid-area:action;justify-self:center;width:min(100%,340px);min-height:52px;border-radius:16px;font-size:.98rem;font-weight:500;color:#fff;background:linear-gradient(#b97581,#9f5966);box-shadow:inset 0 0 0 3px #9f5966,inset 0 0 0 4px #f1d9b6aa,0 10px 24px #9f596640}
+#action:hover:enabled{transform:translateY(-2px);box-shadow:inset 0 0 0 3px #9f5966,inset 0 0 0 4px #f1d9b6,0 16px 30px #9f596655}
+#action:disabled{cursor:default;background:#e9d6d5;color:#765560;box-shadow:inset 0 0 0 1px #c9a97888}
+.memories{grid-area:memo;min-width:0;text-align:center;font-size:.65rem;color:var(--mauve)}
+#historyList{display:flex;justify-content:safe center;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.badge{flex:none;padding:0 10px;border-inline-start:1px solid #c9a97877;font-size:.55rem;line-height:1.4}.badge:first-child{border:0}.badge strong{display:block;font-size:.85rem;color:var(--rose)}
+.progress{height:2px;margin:2px auto;max-width:280px;background:#c9a97844}.progress i{display:block;height:100%;background:var(--champ);transition:width 1s}
+.tools{grid-area:tools;justify-self:start;display:flex;align-items:center;border-radius:14px;background:#fffaf3d9}.tools button{width:40px;height:40px;color:var(--rose)}.tools input{width:70px;accent-color:var(--rose)}
+.conn{grid-area:conn;justify-self:end;align-self:center;font-size:.6rem;color:var(--mauve);padding:0 8px;border-radius:10px;background:#fffaf3b8}
+.identity{position:fixed;inset:0;height:100dvh;z-index:20;display:grid;place-items:center;padding:14px;background:linear-gradient(#fffaf3dd,#fffaf355 55%,#fffaf3bb)}
+.card{width:min(100%,640px);text-align:center;animation:enter 1.1s}.card small{color:var(--mauve)}.card h1{font-size:clamp(2rem,6vh,3.6rem);color:var(--rose)}
+.choices{display:flex;gap:10px;margin-top:2vh}.choices button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:500}.choices img{width:100%;height:48vh;object-fit:contain;object-position:bottom;filter:drop-shadow(0 12px 14px #6b465533);transition:transform .5s}.choices button:hover img{transform:translateY(-8px)}.choices span{padding:9px 24px;border-radius:14px;background:var(--ivory);box-shadow:0 6px 18px #6b465522;border:1px solid #c9a97877}
+.heart{position:absolute;top:55%;font-size:1rem;color:var(--champ);pointer-events:none;animation:rise 2.4s forwards}.heart:nth-of-type(n+4){display:none}
+.paused *,.paused *:before,.paused *:after,.paused:after{animation-play-state:paused!important}.calm *,.calm *:before,.calm *:after,.calm:after{animation:none!important}.calm .heart{display:none}
+@keyframes light{from{transform:translateX(-12%)}to{transform:translateX(12%)}}@keyframes sway{to{rotate:3deg}}@keyframes breathe{to{transform:scale(1.012) translateY(-2px)}}@keyframes enter{from{opacity:0;translate:0 12px}}@keyframes bloom{from{opacity:0;transform:scale(.92)}}@keyframes rise{to{opacity:0;transform:translateY(-120px)}}
+@media(min-width:900px){.app{padding:28px 48px}.shell{gap:8px 24px;grid-template-columns:240px minmax(0,1fr) 240px;grid-template-rows:auto auto minmax(0,1fr) auto auto;grid-template-areas:"count status head" "presence scene stats" ". scene ." "memo scene tools" "memo action conn"}.presence{justify-self:center}.stats{flex-direction:column;text-align:center;gap:6px;padding-top:10px}.memories{align-self:end}#historyList{flex-wrap:wrap;overflow:visible;row-gap:6px}.tools{justify-self:center;align-self:end}.conn{justify-self:center}.figure{width:100%}}
+@media(max-height:580px){header small{display:none}#action{min-height:42px}.shell{gap:1px 8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.heart{display:none}}
+</style>
 </head>
 <body>
-  <div id="identity" class="identity"><div class="identity-card"><div class="eyebrow">عناقنا الصغير</div><h1>هل أنت؟</h1><div class="identity-actions"><button data-role="imado">عمادو ❤️</button><button data-role="ikramo">إكرامو ❤️</button></div></div></div>
-  <main id="app" class="app hidden"><section class="shell">
-    <header><div class="brand"><div class="brand-mark">♡</div><div><h2>عمادو و إكرامو</h2><small>مكان صغير لعناق كبير</small></div></div><div class="tools"><div class="counter"><span class="counter-label">عدد العناقات ❤️</span><strong id="hugCount">0</strong></div><button id="changeRole" class="subtle" title="تغيير الهوية" style="display:none;">تغيير</button></div></header>
-    <div id="status" class="status">نجهّز مكان العناق…</div><div class="presence" aria-label="حالة الاتصال"><span class="presence-person"><i id="imadoPresence" class="presence-dot"></i>عمادو</span><span class="presence-person"><i id="ikramoPresence" class="presence-dot"></i>إكرامو</span></div><div class="record-bar"><span id="hugTimer">مؤقت العناق: —</span><span>•</span><span>أطول عناق: <strong id="longestHug">لم يبدأ بعد</strong></span></div>
-    <section id="scene" class="scene"><div id="characters" class="characters"><article class="character character-ikramo"><div class="character-figure"><img id="ikramoImg" src="images/ikramo-sad.png" alt="إكرامو" loading="eager" decoding="async" fetchpriority="high" /></div><div class="character-name">إكرامو</div><div id="ikramoMessage" class="message"></div></article><article class="character character-imado"><div class="character-figure"><img id="imadoImg" src="images/imado-sad.png" alt="عمادو" loading="eager" decoding="async" fetchpriority="high" /></div><div class="character-name">عمادو</div><div id="imadoMessage" class="message"></div></article></div><div id="finalHug" class="final-hug hidden"><img src="images/both-hugging.png" alt="عمادو وإكرامو يتعانقان" loading="eager" decoding="async" fetchpriority="high" /><div id="stickers" class="stickers"></div></div><div id="controls" class="controls"></div></section><section id="historyCard" class="history-card"><div class="history-title"><span>ذكرياتنا المميزة ✨</span><span id="historyTotal"></span></div><div id="historyList" class="history-list"></div></section>
-    <div class="connection"><span id="connectionDot" class="dot"></span><span id="connectionText">جارِ الاتصال</span></div>
-  </section></main>
-  <audio id="music" preload="auto" loop></audio>
-  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
-  <script>
-    /* ===================== CONFIGURATION: edit only this section ===================== */
-    const assets={ikramoSad:"images/ikramo-sad.png",imadoSad:"images/imado-sad.png",ikramoHug:"images/ikramo-hug.png",imadoHug:"images/imado-hug.png",bothHugging:"images/both-hugging.png",background:"images/background.png",stickers:["stickers/sticker-1.png","stickers/sticker-2.png","stickers/sticker-3.png","stickers/sticker-4.png","stickers/sticker-5.png","stickers/sticker-6.png"],music:"audio/love-song.mp3"};
-    const ROOM_ID="our-private-hug-room";
-    const firebaseConfig={apiKey:"AIzaSyDU0LDQ7ryHD9bvr5CsPgd7ehJw7Qf-H0s",authDomain:"hugg-b218f.firebaseapp.com",databaseURL:"https://hugg-b218f-default-rtdb.europe-west1.firebasedatabase.app/",projectId:"hugg-b218f",storageBucket:"hugg-b218f.firebasestorage.app",messagingSenderId:"897406135611",appId:"1:897406135611:web:955b959f0a77ffac97db1e",measurementId:"G-4CX9E0NNG7"};
-    /* ================================================================================ */
-    const $=id=>document.getElementById(id), path=`rooms/${ROOM_ID}`, milestoneTargets=[10,25,50,100,250,500,1000,5000,10000,100000,1000000,1000000000], defaultState={ikramoWantsHug:false,imadoWantsHug:false,stage:"waiting",hugCount:0,activeHugId:null,stickerLayout:null,countedHugId:null,milestoneHistory:{},hugStartedAt:null,longestHugSeconds:0,updatedAt:0};
-    let role=localStorage.getItem("hug-role"), uid=null, db=null, state={...defaultState}, presenceData={}, transitionTimer=null, renderedCycle=null, musicStartedFor=null, lastFinalized=null, requestBusy=false, timerInterval=null;
-    const params=new URLSearchParams(location.search); if(params.get("user")==="imado"||params.get("user")==="ikramo") role=params.get("user");
-    function chooseRole(next){role=next;localStorage.setItem("hug-role",role);$("identity").classList.add("hidden");$("app").classList.remove("hidden");start()}
-    document.querySelectorAll("[data-role]").forEach(b=>b.addEventListener("click",()=>chooseRole(b.dataset.role)));
-    $("changeRole").addEventListener("click",()=>{localStorage.removeItem("hug-role");location.href=location.pathname});
-    function setConnection(ok,text){$("connectionDot").classList.toggle("ok",ok);$("connectionText").textContent=text}
-    function setStatus(html){$("status").innerHTML=html}
-    function safeState(v){return Object.assign({},defaultState,v||{})}
-    function randomId(){return `${Date.now()}-${Math.random().toString(36).slice(2,9)}`}
-    function stickerLayout(){return assets.stickers.map((src,i)=>({src,x:[5,78,1,88,15,70][i]+(Math.random()*8-4),y:[7,8,42,43,73,75][i]+(Math.random()*7-3),r:Math.round(Math.random()*28-14),s:Number((.82+Math.random()*.28).toFixed(2))}))}
-    function formatDate(timestamp){return new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"2-digit",year:"numeric"}).format(new Date(timestamp))}
-    function formatDuration(seconds){seconds=Math.max(0,Math.floor(Number(seconds)||0));const minutes=Math.floor(seconds/60), rest=seconds%60;if(!minutes)return `${seconds} ثانية`;let text=minutes===1?"دقيقة":minutes===2?"دقيقتان":`${minutes} دقيقة`;return rest?`${text} و ${rest} ثانية`:text}
-    function renderPresence(){$("imadoPresence").classList.toggle("online",presenceData.imado===true);$("ikramoPresence").classList.toggle("online",presenceData.ikramo===true)}
-    function renderTimer(){const longest=Number(state.longestHugSeconds||0);$("longestHug").textContent=longest?formatDuration(longest):"لم يبدأ بعد";const active=state.stage==="hugging"&&state.hugStartedAt;$("hugTimer").textContent=active?`مدة العناق: ${formatDuration((Date.now()-Number(state.hugStartedAt))/1000)}`:"مؤقت العناق: —"}
-    function renderHistory(){const history=state.milestoneHistory||{};const achieved=milestoneTargets.filter(n=>history[String(n)]);$("historyCard").classList.remove("hidden");$("historyTotal").textContent=achieved.length?`${achieved.length} إنجاز`:"";$("historyList").innerHTML=achieved.length?achieved.slice().reverse().map(n=>{const entry=history[String(n)];const date=typeof entry==="string"?entry:entry.date;return `<div class="history-item"><strong>${n.toLocaleString("en-US")} عناق</strong>${date||""}</div>`}).join(""):"<div class=\"history-empty\">لسه أول إنجاز ينتظرنا ❤️</div>"}
-    function updateControls(){const c=$("controls");c.innerHTML="";if(state.stage==="hugging"||state.stage==="completed"){const reset=document.createElement("button");reset.className="reset";reset.textContent="نرجع ننتظر ❤️";reset.onclick=resetCycle;c.append(reset)}else{const b=document.createElement("button");b.className="action";b.textContent=requestBusy?"جارِ إرسال العناق…":role==="ikramo"?"ارواح عندي كيوتي ❤️":"ارواحي عندي حبوبتي ❤️";b.onclick=sendRequest;b.disabled=requestBusy||!db||!uid||((role==="ikramo"&&state.ikramoWantsHug)||(role==="imado"&&state.imadoWantsHug));c.append(b)}if($("music").paused&&state.stage==="hugging"){const m=document.createElement("button");m.className="music";m.textContent="شغّل الأغنية ❤️";m.onclick=()=>playMusic(true);c.append(m)}}
-    function render(){state=safeState(state);$("hugCount").textContent=String(state.hugCount||0);renderHistory();renderPresence();renderTimer();const final=state.stage==="hugging"||state.stage==="completed";$("characters").classList.toggle("hidden",final);$("finalHug").classList.toggle("hidden",!final);$("scene").classList.toggle("transitioning",state.stage==="transitioning");$("scene").classList.toggle("is-final",final);if(!final){$("ikramoImg").src=state.ikramoWantsHug?assets.ikramoHug:assets.ikramoSad;$("imadoImg").src=state.imadoWantsHug?assets.imadoHug:assets.imadoSad;const im=$("ikramoMessage"),mm=$("imadoMessage");im.textContent="ارواح عندي كيوتي ❤️";mm.textContent="ارواحي عندي حبوبتي ❤️";im.classList.toggle("visible",state.ikramoWantsHug);mm.classList.toggle("visible",state.imadoWantsHug)}else{const img=$("finalHug").querySelector("img");img.src=assets.bothHugging;renderStickers();if(musicStartedFor!==state.activeHugId){musicStartedFor=state.activeHugId;playMusic(false)}}updateControls();if(state.stage==="transitioning"&&renderedCycle!==state.activeHugId){renderedCycle=state.activeHugId;clearTimeout(transitionTimer);transitionTimer=setTimeout(()=>finalizeHug(state.activeHugId),1500)}setStatus(state.stage==="waiting"?"كل واحد ينتظر إشارة حلوة من الثاني…":state.stage==="transitioning"?"قربوا من بعض… العناق جاي ❤️":final?"تم العناق، يا أحلى اثنين ❤️":"لحظة حلوة بدأت…")}
-    function renderStickers(){const box=$("stickers");box.innerHTML="";if(!state.stickerLayout)return;state.stickerLayout.forEach((s,i)=>{const el=document.createElement("div");el.className="sticker draggable";el.style.left=`${s.x}%`;el.style.top=`${s.y}%`;el.style.transform=`rotate(${s.r}deg) scale(${s.s})`;el.style.animationDelay=`${i*75}ms`;el.innerHTML=`<img src="${s.src}" alt="" />`;bindStickerDrag(el,i,box);box.append(el)})}
-    function bindStickerDrag(el,index,box){let dragging=false,moved=false;const move=event=>{if(!dragging)return;event.preventDefault();moved=true;const rect=box.getBoundingClientRect(),x=Math.max(0,Math.min(94,((event.clientX-rect.left)/rect.width)*100)),y=Math.max(0,Math.min(90,((event.clientY-rect.top)/rect.height)*100));state.stickerLayout[index].x=x;state.stickerLayout[index].y=y;el.style.left=`${x}%`;el.style.top=`${y}%`;el.style.transform=`rotate(${state.stickerLayout[index].r}deg) scale(${state.stickerLayout[index].s})`};const end=async()=>{if(!dragging)return;dragging=false;el.classList.remove("dragging");window.removeEventListener("pointermove",move);if(moved&&db){try{await db.ref(`${path}/stickerLayout`).set(state.stickerLayout)}catch(err){console.error("Sticker position save failed",err)}}};el.addEventListener("pointerdown",event=>{if(state.stage!=="hugging"&&state.stage!=="completed")return;event.preventDefault();dragging=true;moved=false;el.classList.add("dragging");window.addEventListener("pointermove",move,{passive:false});window.addEventListener("pointerup",end,{once:true})})}
-    function sprinkle(){for(let i=0;i<7;i++){const h=document.createElement("span");h.className="heart";h.textContent=i%2?"✦":"♡";h.style.left=`${25+Math.random()*50}%`;h.style.top=`${35+Math.random()*30}%`;h.style.animationDelay=`${i*90}ms`;$("scene").append(h);setTimeout(()=>h.remove(),2500)}}
-    async function sendRequest(){if(!db||!uid||requestBusy)return;const key=role==="ikramo"?"ikramoWantsHug":"imadoWantsHug";if(state[key])return;requestBusy=true;updateControls();try{const patch={};patch[key]=true;patch.stage=state.ikramoWantsHug||state.imadoWantsHug?"both_requested":"one_requested";patch.updatedAt=Date.now();await db.ref(path).update(patch);state[key]=true;state.stage=patch.stage;render()}catch(err){console.error(err);setStatus(`لم يُرسل الطلب. ${err.code==="PERMISSION_DENIED"?"انشر قواعد Firebase المتوافقة الجديدة.":"تحقق من الاتصال ثم حاول مرة أخرى."}`)}finally{requestBusy=false;updateControls()}}
-    async function beginTransition(s){const ref=db.ref(path);let claimed=false;await ref.transaction(current=>{if(!current||current.stage!=="both_requested"||!current.ikramoWantsHug||!current.imadoWantsHug||current.activeHugId)return current;claimed=true;return {...current,stage:"transitioning",activeHugId:randomId(),stickerLayout:stickerLayout(),updatedAt:Date.now()}});if(claimed)sprinkle()}
-    async function finalizeHug(id){if(!id||lastFinalized===id)return;lastFinalized=id;const ref=db.ref(path);await ref.transaction(current=>{if(!current||current.activeHugId!==id||!current.ikramoWantsHug||!current.imadoWantsHug)return current;if(current.countedHugId===id)return current;const now=Date.now(), nextCount=Number(current.hugCount||0)+1, history={...(current.milestoneHistory||{})};if(milestoneTargets.includes(nextCount)&&!history[String(nextCount)])history[String(nextCount)]={date:formatDate(now),hugCount:nextCount};return {...current,stage:"hugging",countedHugId:id,hugCount:nextCount,hugStartedAt:now,milestoneHistory:history,updatedAt:now}})}
-    async function resetCycle(){if(!db)return;lastFinalized=null;musicStartedFor=null;$("music").pause();$("music").currentTime=0;const elapsed=state.hugStartedAt?Math.max(0,Math.floor((Date.now()-Number(state.hugStartedAt))/1000)):0;const record=Math.max(Number(state.longestHugSeconds||0),elapsed);await db.ref(path).update({ikramoWantsHug:false,imadoWantsHug:false,stage:"waiting",activeHugId:null,stickerLayout:null,countedHugId:null,hugStartedAt:null,longestHugSeconds:record,updatedAt:firebase.database.ServerValue.TIMESTAMP})}
-    function playMusic(manual){const a=$("music");a.src=assets.music;a.loop=true;const p=a.play();if(p&&p.catch)p.catch(()=>{if(manual)setStatus("اضغطي على زر الأغنية مرة ثانية ❤️")})}
-    function subscribe(){const ref=db.ref(path);ref.on("value",async snap=>{const incoming=snap.val();if(!incoming||!incoming.stage||typeof incoming.hugCount!=="number"){try{await ref.update({...defaultState,updatedAt:Date.now()})}catch(err){console.error("Room initialization failed",err)}return}const next=safeState(incoming);if(next.ikramoWantsHug&&next.imadoWantsHug&&next.stage!=="transitioning"&&next.stage!=="hugging"&&next.stage!=="completed"){beginTransition(next);return}state=next;render()});const presenceRef=db.ref(`${path}/presence`);presenceRef.on("value",snap=>{presenceData=snap.val()||{};renderPresence()});const myPresence=db.ref(`${path}/presence/${role}`);myPresence.onDisconnect().set(false);myPresence.set(true);db.ref(".info/connected").on("value",s=>setConnection(!!s.val(),s.val()?"متصلان معًا":"بانتظار الاتصال…"))}
-    async function start(){if(!role){$("identity").classList.remove("hidden");$("app").classList.add("hidden");return}render();try{if(firebaseConfig.apiKey.startsWith("PASTE_"))throw new Error("Firebase config missing");if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);db=firebase.database();const cred=await firebase.auth().signInAnonymously();uid=cred.user.uid;const pRef=db.ref(`${path}/participants/${uid}`);const existing=(await pRef.once("value")).val();if(existing&&existing!==role)throw new Error("هذا الجهاز مرتبط بالهوية الأخرى");if(!existing)await pRef.set(role);subscribe();if(!timerInterval)timerInterval=setInterval(renderTimer,1000)}catch(err){console.error(err);setConnection(false,"تعذّر الاتصال بـ Firebase");let message="تأكد من نشر آخر نسخة من index.html.";if(err.code==="auth/operation-not-allowed")message="فعّل Anonymous من Firebase → Authentication → Sign-in method.";else if(err.code==="PERMISSION_DENIED"||err.code==="database/permission-denied")message="الصق قواعد Realtime Database الصحيحة ثم أعد تحميل الصفحة.";else if(err.message==="Firebase config missing")message="أضف إعدادات Firebase داخل CONFIGURATION.";else if(err.message==="هذا الجهاز مرتبط بالهوية الأخرى")message="هذا الجهاز محفوظ على هوية أخرى؛ اضغط تغيير واختر الهوية الصحيحة.";setStatus(`${message} <small style="display:block;margin-top:5px;opacity:.72">${err.code?`رمز الخطأ: ${err.code}`:""}</small>`);render()}}
-    if(role){$("identity").classList.add("hidden");$("app").classList.remove("hidden");start()}else{$("identity").classList.remove("hidden")}
-  </script>
+<div id="identity" class="identity"><div class="card"><small>عناقنا الصغير</small><h1>هل أنت؟</h1><div class="choices"><button data-role="imado"><img src="images/imado-sad.png" alt=""><span>عمادو ❤️</span></button><button data-role="ikramo"><img src="images/ikramo-sad.png" alt=""><span>إكرامو ❤️</span></button></div></div></div>
+<main id="app" class="app hidden"><div class="shell">
+<header><h2>عمادو و إكرامو</h2><small>مكان صغير لعناق كبير</small></header>
+<div class="count">عدد العناقات ❤️<strong id="hugCount">0</strong></div>
+<div class="stats"><div id="hugTimer"></div>أطول عناق: <strong id="longestHug">لم يبدأ بعد</strong></div>
+<div class="presence">عمادو<i id="imadoPresence" class="dot"></i> إكرامو<i id="ikramoPresence" class="dot"></i></div>
+<div id="status" aria-live="polite">نجهّز مكان العناق…</div>
+<section id="scene">
+<div id="characters">
+<article id="ikramo" class="person"><div class="figure"><img id="ikramoImg" src="images/ikramo-sad.png" alt="إكرامو"></div><div class="name">إكرامو</div><div id="ikramoMessage" class="bubble">ارواح عندي كيوتي ❤️</div></article>
+<article id="imado" class="person"><div class="figure"><img id="imadoImg" src="images/imado-sad.png" alt="عمادو"></div><div class="name">عمادو</div><div id="imadoMessage" class="bubble">ارواحي عندي حبوبتي ❤️</div></article>
+</div>
+<div id="finalHug" class="hidden"><img id="hugImg" src="images/both-hugging.png" alt="عمادو وإكرامو يتعانقان"><div id="stickers"></div></div>
+</section>
+<button id="action"></button>
+<section class="memories">ذكرياتنا المميزة ✨ <span id="historyTotal"></span><div id="historyList"></div><div class="progress"><i id="progress"></i></div><div id="nextGoal" dir="ltr"></div></section>
+<div class="tools"><button id="musicButton" aria-label="الأغنية">♫</button><input id="volume" type="range" min="0" max="1" step=".05" value=".6" aria-label="مستوى الصوت"><button id="motion" aria-label="الحركة">✦</button></div>
+<div class="conn"><i id="connectionDot" class="dot"></i><span id="connectionText">جارِ الاتصال</span></div>
+</div></main>
+<audio id="music" preload="auto" loop></audio>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+<script>
+const assets={ikramoSad:"images/ikramo-sad.png",imadoSad:"images/imado-sad.png",ikramoHug:"images/ikramo-hug.png",imadoHug:"images/imado-hug.png",stickers:[1,2,3,4,5,6].map(n=>`stickers/sticker-${n}.png`),music:["ikramo-birthday.mp3","audio/ikramo-birthday.mp3","music/ikramo-birthday.mp3","assets/ikramo-birthday.mp3"]};
+const ROOM_ID="our-private-hug-room";
+const firebaseConfig={apiKey:"AIzaSyDU0LDQ7ryHD9bvr5CsPgd7ehJw7Qf-H0s",authDomain:"hugg-b218f.firebaseapp.com",databaseURL:"https://hugg-b218f-default-rtdb.europe-west1.firebasedatabase.app/",projectId:"hugg-b218f",storageBucket:"hugg-b218f.firebasestorage.app",messagingSenderId:"897406135611",appId:"1:897406135611:web:955b959f0a77ffac97db1e",measurementId:"G-4CX9E0NNG7"};
+
+const $=id=>document.getElementById(id), path=`rooms/${ROOM_ID}`;
+const targets=[10,25,50,100,250,500,1000,5000,10000,100000,1000000,1000000000];
+const defaults={ikramoWantsHug:false,imadoWantsHug:false,stage:"waiting",hugCount:0,activeHugId:null,stickerLayout:null,countedHugId:null,milestoneHistory:{},hugStartedAt:null,longestHugSeconds:0,updatedAt:0};
+const finals=["hugging","completed"];
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+let role=new URLSearchParams(location.search).get("user")||store.get("hug-role");
+if(role!=="imado"&&role!=="ikramo")role=null;
+let db=null,state={...defaults},busy=false,timer=null,scheduled=null,played=null,drawn="",seen=null,started=false;
+
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
+const num=(v,a,b)=>Math.min(b,Math.max(a,Number(v)||0));
+const say=t=>$("status").textContent=t;
+const fail=t=>e=>{console.error(e);say(t)};
+
+/* الموسيقى */
+const audio=$("music");let track=0;audio.src=assets.music[0];audio.volume=.6;
+audio.onerror=()=>{if(++track<assets.music.length)audio.src=assets.music[track];else $("musicButton").textContent="✕"};
+audio.onplay=()=>$("musicButton").textContent="❚❚";
+audio.onpause=()=>$("musicButton").textContent="♫";
+const playMusic=()=>audio.play().catch(()=>$("musicButton").textContent="▶");
+$("musicButton").onclick=()=>audio.paused?playMusic():audio.pause();
+$("volume").oninput=e=>audio.volume=e.target.value;
+
+/* الحركة */
+function setCalm(on){document.body.classList.toggle("calm",on);$("motion").textContent=on?"✧":"✦"}
+setCalm(store.get("hug-calm")==="1");
+$("motion").onclick=()=>{const on=!document.body.classList.contains("calm");store.set("hug-calm",on?"1":"0");setCalm(on)};
+for(let i=0;i<12;i++){const p=el("span","petal");p.style.cssText=`left:${Math.random()*100}%;animation-duration:${10+Math.random()*10}s;animation-delay:-${Math.random()*20}s`;document.body.append(p)}
+document.addEventListener("visibilitychange",()=>document.body.classList.toggle("paused",document.hidden));
+function hearts(){for(let i=0;i<9;i++){const h=el("span","heart",i%2?"✦":"♡");h.style.left=`${15+Math.random()*70}%`;h.style.animationDelay=`${i*120}ms`;$("scene").append(h);setTimeout(()=>h.remove(),3800)}}
+document.querySelectorAll("img").forEach(i=>i.onerror=()=>say("تعذّر تحميل إحدى الصور، تحقق من مجلد images"));
+
+function duration(s){s=Math.max(0,Math.floor(Number(s)||0));const m=Math.floor(s/60),r=s%60;if(!m)return `${r} ثانية`;const t=m===1?"دقيقة":m===2?"دقيقتان":`${m} دقيقة`;return r?`${t} و ${r} ثانية`:t}
+function renderTimer(){$("longestHug").textContent=state.longestHugSeconds?duration(state.longestHugSeconds):"لم يبدأ بعد";$("hugTimer").textContent=state.stage==="hugging"&&state.hugStartedAt?`مدة العناق: ${duration((Date.now()-state.hugStartedAt)/1000)}`:""}
+
+function renderMemories(){
+ const h=state.milestoneHistory||{},done=targets.filter(n=>h[n]),count=Number(state.hugCount)||0;
+ $("historyTotal").textContent=done.length?`${done.length} إنجاز`:"";
+ $("historyList").replaceChildren(...done.slice().reverse().map(n=>{const b=el("div","badge");b.append(el("strong","",n.toLocaleString("en-US")),String(typeof h[n]==="string"?h[n]:h[n].date||""));return b}));
+ if(!done.length)$("historyList").textContent="أول إنجاز ينتظرنا ❤️";
+ const next=targets.find(n=>n>count),prev=targets.filter(n=>n<=count).pop()||0;
+ $("progress").style.width=next?`${(count-prev)/(next-prev)*100}%`:"100%";
+ $("nextGoal").textContent=next?`${count.toLocaleString("en-US")} / ${next.toLocaleString("en-US")}`:"✦";
+ if(state.updatedAt){if(seen!==null&&done.length>seen)hearts();seen=done.length}
+}
+
+function renderStickers(){
+ const box=$("stickers"),list=Array.isArray(state.stickerLayout)?state.stickerLayout:[],key=JSON.stringify(list);
+ if(key===drawn||box.querySelector(".dragging"))return;
+ drawn=key;box.replaceChildren();
+ list.forEach((s,i)=>{
+  if(!s||!assets.stickers.includes(s.src))return;
+  const d=el("div","charm"),img=el("img");img.src=s.src;img.alt="";img.draggable=false;img.onerror=()=>d.remove();
+  d.style.cssText=`left:${num(s.x,0,90)}%;top:${num(s.y,0,88)}%;transform:rotate(${num(s.r,-30,30)}deg) scale(${num(s.s,.5,1.5)})`;
+  let pos=null;
+  d.onpointerdown=e=>{e.preventDefault();d.setPointerCapture(e.pointerId);d.classList.add("dragging");pos=null};
+  d.onpointermove=e=>{if(!d.classList.contains("dragging"))return;const r=box.getBoundingClientRect();pos={x:num((e.clientX-r.left)/r.width*100,0,90),y:num((e.clientY-r.top)/r.height*100,0,88)};d.style.left=pos.x+"%";d.style.top=pos.y+"%"};
+  d.onpointerup=d.onpointercancel=()=>{d.classList.remove("dragging");if(pos&&db)db.ref(`${path}/stickerLayout/${i}`).update(pos).catch(fail("لم يُحفظ مكان الملصق"))};
+  d.append(img);box.append(d);
+ });
+}
+
+function renderButton(){
+ const b=$("action"),final=finals.includes(state.stage),mine=state[role+"WantsHug"];
+ b.textContent=busy?"لحظة…":final?"نرجع ننتظر ❤️":mine?"وصلت إشارتك ❤️":role==="ikramo"?"ارواح عندي كيوتي ❤️":"ارواحي عندي حبوبتي ❤️";
+ b.disabled=busy||!started||state.stage==="transitioning"||(!final&&mine);
+ b.onclick=final?resetCycle:sendRequest;
+}
+
+function render(){
+ const s=state.stage,final=finals.includes(s),mine=state[role+"WantsHug"],other=state[(role==="imado"?"ikramo":"imado")+"WantsHug"],name=role==="imado"?"إكرامو":"عمادو";
+ document.body.dataset.mood=final?"hug":s==="transitioning"?"both":mine||other?"one":"wait";
+ $("hugCount").textContent=Number(state.hugCount)||0;
+ $("characters").classList.toggle("hidden",final);$("finalHug").classList.toggle("hidden",!final);
+ $("scene").classList.toggle("moving",s==="transitioning");
+ for(const who of ["ikramo","imado"]){const want=!!state[who+"WantsHug"],src=assets[who+(want?"Hug":"Sad")];if($(who+"Img").getAttribute("src")!==src)$(who+"Img").src=src;$(who+"Message").classList.toggle("on",want)}
+ say(final?"تم العناق، يا أحلى اثنين ❤️":s==="transitioning"?"قربوا من بعض… العناق جاي ❤️":mine?`وصلت إشارتك، ننتظر ${name}…`:other?`${name} ينتظر عناقك الآن`:"كل واحد ينتظر إشارة حلوة من الثاني…");
+ if(final){renderStickers();if(played!==state.activeHugId){played=state.activeHugId;hearts();playMusic()}}
+ if(s==="waiting"&&played){audio.pause();audio.currentTime=0;played=null}
+ if(s==="transitioning"&&scheduled!==state.activeHugId){scheduled=state.activeHugId;hearts();playMusic();setTimeout(()=>finalizeHug(scheduled),3000)}
+ renderMemories();renderTimer();renderButton();
+}
+
+const transact=fn=>db.ref(path).transaction(c=>c?fn(c):c);
+
+async function sendRequest(){
+ if(busy||!started)return;busy=true;renderButton();const key=role+"WantsHug";
+ try{await transact(c=>{if(c[key]||c.stage==="transitioning"||finals.includes(c.stage))return;const n={...c,[key]:true,updatedAt:Date.now()};n.stage=n.ikramoWantsHug&&n.imadoWantsHug?"both_requested":"one_requested";return n})}
+ catch(e){fail("لم يُرسل الطلب، تحقق من الاتصال")(e)}
+ finally{busy=false;renderButton()}
+}
+
+function beginTransition(){
+ const layout=assets.stickers.map((src,i)=>({src,x:[3,84,1,86,10,76][i],y:[4,6,40,42,72,74][i],r:Math.round(Math.random()*28-14),s:.9}));
+ const id=`${Date.now()}-${Math.random().toString(36).slice(2,9)}`;
+ transact(c=>{if(c.stage!=="both_requested"||!c.ikramoWantsHug||!c.imadoWantsHug||c.activeHugId)return;return {...c,stage:"transitioning",activeHugId:id,stickerLayout:layout,updatedAt:Date.now()}}).catch(fail("تعذّر بدء العناق"));
+}
+
+function finalizeHug(id){
+ transact(c=>{
+  if(c.activeHugId!==id||c.stage!=="transitioning"||c.countedHugId===id)return;
+  const now=Date.now(),count=(Number(c.hugCount)||0)+1,history={...(c.milestoneHistory||{})};
+  if(targets.includes(count)&&!history[count])history[count]={date:new Date(now).toLocaleDateString("en-GB"),hugCount:count};
+  return {...c,stage:"hugging",countedHugId:id,hugCount:count,hugStartedAt:now,milestoneHistory:history,updatedAt:now};
+ }).catch(e=>{console.error(e);setTimeout(()=>{if(state.stage==="transitioning")finalizeHug(id)},3000)});
+}
+
+async function resetCycle(){
+ if(busy)return;busy=true;renderButton();const id=state.activeHugId;
+ try{await transact(c=>{if(c.activeHugId!==id||!finals.includes(c.stage))return;const t=c.hugStartedAt?Math.max(0,Math.floor((Date.now()-c.hugStartedAt)/1000)):0;return {...c,ikramoWantsHug:false,imadoWantsHug:false,stage:"waiting",activeHugId:null,stickerLayout:null,countedHugId:null,hugStartedAt:null,longestHugSeconds:Math.max(Number(c.longestHugSeconds)||0,t),updatedAt:Date.now()}})}
+ catch(e){fail("تعذّرت العودة للانتظار")(e)}
+ finally{busy=false;renderButton()}
+}
+
+function subscribe(){
+ const ref=db.ref(path),me=db.ref(`${path}/presence/${role}`),other=role==="imado"?"ikramo":"imado";let was=null;
+ ref.on("value",snap=>{
+  const v=snap.val();
+  if(!v||!v.stage||typeof v.hugCount!=="number"){
+   /* نكمل الناقص فقط دون تصفير */
+   ref.transaction(c=>{c=c||{};if(c.stage&&typeof c.hugCount==="number")return;return {...defaults,...c,hugCount:Number(c.hugCount)||0}}).catch(console.error);return;
+  }
+  state={...defaults,...v};render();
+  if(v.stage==="both_requested"&&!v.activeHugId)beginTransition();
+ },fail("لا توجد صلاحية لقراءة الغرفة"));
+ db.ref(`${path}/presence`).on("value",snap=>{const p=snap.val()||{};for(const w of ["imado","ikramo"])$(w+"Presence").classList.toggle("ok",p[w]===true);const here=p[other]===true;if(was===false&&here)hearts();was=here});
+ db.ref(".info/connected").on("value",async snap=>{const ok=!!snap.val();$("connectionDot").classList.toggle("ok",ok);$("connectionText").textContent=ok?"متصل":"بانتظار الاتصال…";if(ok)try{await me.onDisconnect().set(false);await me.set(true)}catch(e){console.error(e)}});
+}
+
+async function start(){
+ $("identity").classList.add("hidden");$("app").classList.remove("hidden");render();
+ try{
+  if(!window.firebase)throw new Error("offline");
+  if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+  db=firebase.database();
+  const cred=await firebase.auth().signInAnonymously();
+  const mine=db.ref(`${path}/participants/${cred.user.uid}`),existing=(await mine.once("value")).val();
+  if(existing&&existing!==role)throw new Error("role");
+  if(!existing)await mine.set(role);
+  started=true;subscribe();setInterval(renderTimer,1000);
+ }catch(e){
+  fail(e.message==="role"?"هذا الجهاز مرتبط بالهوية الأخرى، افتح الصفحة بهويتك الأصلية.":`تعذّر الاتصال، أعد تحميل الصفحة. ${e.code||""}`)(e);
+  if(e.message==="role")store.set("hug-role","");
+ }
+}
+document.querySelectorAll("[data-role]").forEach(b=>b.onclick=()=>{role=b.dataset.role;store.set("hug-role",role);start()});
+if(role)start();
+</script>
 </body>
 </html>
